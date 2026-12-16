@@ -1,0 +1,520 @@
+
+/* =================================
+   GLOBAL
+================================= */
+
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* =================================
+   HERO SECTION
+================================= */
+
+.hero {
+  min-height: 100vh;
+  padding: 0 9%;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 80% 50%,
+      rgba(16, 73, 155, 0.18),
+      transparent 50%
+    ),
+    #080b14;
+}
+
+/* =================================
+   NAVBAR
+================================= */
+
+.navbar {
+  height: 95px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+.logo {
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: -2px;
+  color: white;
+}
+
+.logo span {
+  color: #3985ff;
+}
+
+.nav-links {
+  display: flex;
+  gap: 38px;
+}
+
+.nav-links a {
+  color: #a5aec0;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #3985ff;
+}
+
+.nav-button {
+  padding: 12px 24px;
+  border: 1px solid #3985ff;
+  border-radius: 8px;
+  color: #3985ff;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.nav-button:hover {
+  background: #3985ff;
+  color: white;
+  box-shadow: 0 0 25px rgba(57,133,255,0.3);
+}
+
+/* =================================
+   HERO CONTENT
+================================= */
+
+.hero-content {
+  min-height: calc(100vh - 95px);
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 50px;
+}
+
+.hero-text {
+  max-width: 680px;
+  z-index: 2;
+  animation: fadeUp 0.9s ease both;
+}
+
+/* =================================
+   AVAILABILITY
+================================= */
+
+.availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 15px;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 30px;
+  color: #aab5c8;
+  font-size: 12px;
+  margin-bottom: 35px;
+  background: rgba(255,255,255,0.03);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #36d399;
+  box-shadow: 0 0 10px #36d399;
+  animation: pulse 2s infinite;
+}
+
+/* =================================
+   TEXTS
+================================= */
+
+.greeting {
+  color: #3985ff;
+  font-weight: 700;
+  letter-spacing: 5px;
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+.hero-text h1 {
+  font-size: clamp(42px, 5.5vw, 76px);
+  line-height: 1.1;
+  font-weight: 900;
+  letter-spacing: -4px;
+  margin-bottom: 20px;
+}
+
+.hero-text h1 span {
+  color: #3985ff;
+}
+
+.hero-text h2 {
+  font-size: clamp(19px, 2vw, 25px);
+  font-weight: 500;
+  color: #b5bfd0;
+  margin-bottom: 25px;
+}
+
+.hero-text h2 span {
+  color: #3985ff;
+}
+
+.description {
+  max-width: 560px;
+  color: #8994a8;
+  font-size: 15px;
+  line-height: 1.9;
+  margin-bottom: 35px;
+}
+
+/* =================================
+   BUTTONS
+================================= */
+
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.primary-button,
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 23px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.primary-button {
+  background: #3985ff;
+  color: white;
+}
+
+.primary-button:hover {
+  background: #1769ed;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(57,133,255,0.25);
+}
+
+.secondary-button {
+  border: 1px solid rgba(255,255,255,0.18);
+  color: #e1e7f2;
+}
+
+.secondary-button:hover {
+  border-color: #3985ff;
+  color: #3985ff;
+  transform: translateY(-3px);
+}
+
+/* =================================
+   SOCIAL LINKS
+================================= */
+
+.social-links {
+  display: flex;
+  gap: 15px;
+  margin-top: 38px;
+}
+
+.social-links a {
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255,255,255,0.13);
+  border-radius: 10px;
+  color: #a5aec0;
+  transition: 0.3s;
+}
+
+.social-links a:hover {
+  color: #3985ff;
+  border-color: #3985ff;
+  transform: translateY(-4px);
+  box-shadow: 0 5px 20px rgba(57,133,255,0.15);
+}
+
+/* =================================
+   PROFILE PHOTO
+================================= */
+
+.hero-image {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  animation: fadeIn 1.2s ease both;
+}
+
+.image-glow {
+  position: absolute;
+  width: 370px;
+  height: 370px;
+  background: #1769ed;
+  filter: blur(130px);
+  opacity: 0.23;
+  border-radius: 50%;
+  animation: glowMove 5s ease-in-out infinite alternate;
+}
+
+.photo-container {
+  position: relative;
+  width: 340px;
+  height: 440px;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(57,133,255,0.45);
+  box-shadow: 0 0 60px rgba(25,100,220,0.15);
+  background: #101827;
+  z-index: 1;
+}
+
+.profile-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  transition: transform 0.5s;
+}
+
+.photo-container:hover .profile-photo {
+  transform: scale(1.04);
+}
+
+/* =================================
+   FLOATING CARD
+================================= */
+
+.floating-card {
+  position: absolute;
+  z-index: 3;
+  right: -45px;
+  bottom: 65px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border: 1px solid rgba(57,133,255,0.25);
+  border-radius: 14px;
+  background: rgba(13, 22, 39, 0.85);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 10px 35px rgba(0,0,0,0.3);
+  animation: float 4s ease-in-out infinite;
+}
+
+.floating-card-icon {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(57,133,255,0.15);
+  color: #3985ff;
+  border-radius: 10px;
+  font-size: 20px;
+}
+
+.floating-card strong {
+  display: block;
+  color: white;
+  font-size: 13px;
+}
+
+.floating-card span {
+  display: block;
+  color: #8994a8;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+/* =================================
+   ANIMATIONS
+================================= */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 5px #36d399;
+  }
+  50% {
+    box-shadow: 0 0 15px #36d399;
+  }
+}
+
+@keyframes glowMove {
+  from {
+    opacity: 0.15;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 0.3;
+    transform: scale(1.1);
+  }
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 1000px) {
+  .hero {
+    padding: 0 5%;
+  }
+
+  .hero-content {
+    gap: 25px;
+  }
+
+  .photo-container {
+    width: 290px;
+    height: 390px;
+  }
+
+  .nav-links {
+    gap: 20px;
+  }
+
+  .floating-card {
+    right: -15px;
+  }
+}
+
+@media (max-width: 750px) {
+  .navbar {
+    height: auto;
+    min-height: 85px;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px 0;
+  }
+
+  .nav-links {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  .hero-content {
+    grid-template-columns: 1fr;
+    padding: 65px 0;
+    text-align: center;
+  }
+
+  .hero-text {
+    margin: auto;
+  }
+
+  .availability {
+    margin-bottom: 25px;
+  }
+
+  .description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-buttons,
+  .social-links {
+    justify-content: center;
+  }
+
+  .hero-image {
+    margin-top: 25px;
+  }
+
+  .photo-container {
+    width: min(310px, 85vw);
+    height: 390px;
+  }
+
+  .floating-card {
+    right: 0;
+    bottom: 35px;
+  }
+}
+
+@media (max-width: 400px) {
+  .hero {
+    padding: 0 5%;
+  }
+
+  .hero-text h1 {
+    letter-spacing: -2px;
+  }
+
+  .nav-button {
+    padding: 10px 15px;
+  }
+
+  .primary-button,
+  .secondary-button {
+    width: 100%;
+  }
+
+  .floating-card {
+    right: -5px;
+    padding: 12px;
+  }
+}
+
+/* =================================
+   ACCESSIBILITY
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
