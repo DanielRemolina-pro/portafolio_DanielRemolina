@@ -1,10 +1,16 @@
+
 import Hero from "./components/Hero";
+import PortfolioSections from "./components/PortfolioSections";
 import "./App.css";
 
 function App() {
   return (
     <>
-      <Hero />
+      <div id="home">
+        <Hero />
+      </div>
+
+      <PortfolioSections />
     </>
   );
 }

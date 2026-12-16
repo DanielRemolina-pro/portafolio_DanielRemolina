@@ -24,12 +24,15 @@ function Hero() {
           DR<span>.</span>
         </a>
 
-        <div className="nav-links">
-          <a href="#about">Sobre mí</a>
-          <a href="#skills">Habilidades</a>
-          <a href="#projects">Proyectos</a>
-          <a href="#contact">Contacto</a>
-        </div>
+        
+<div className="nav-links">
+  <a href="#about">Sobre mí</a>
+  <a href="#skills">Habilidades</a>
+  <a href="#projects">Proyectos</a>
+  <a href="#education">Educación</a>
+  <a href="#contact">Contacto</a>
+</div>
+
 
         <a href="#contact" className="nav-button">
           Hablemos <ArrowUpRight size={16} />
