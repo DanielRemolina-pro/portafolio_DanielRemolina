@@ -1,41 +1,26 @@
 
-/* =================================
-   GLOBAL
-================================= */
-
-html {
-  scroll-behavior: smooth;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-a {
-  text-decoration: none;
-}
-
-/* =================================
+/* ==============================
    HERO SECTION
-================================= */
+================================ */
 
 .hero {
   min-height: 100vh;
   padding: 0 9%;
   position: relative;
   overflow: hidden;
+
   background:
     radial-gradient(
       ellipse at 80% 50%,
-      rgba(16, 73, 155, 0.18),
+      rgba(16, 73, 155, 0.16),
       transparent 50%
     ),
     #080b14;
 }
 
-/* =================================
+/* ==============================
    NAVBAR
-================================= */
+================================ */
 
 .navbar {
   height: 95px;
@@ -49,7 +34,6 @@ a {
   font-size: 30px;
   font-weight: 900;
   letter-spacing: -2px;
-  color: white;
 }
 
 .logo span {
@@ -72,6 +56,9 @@ a {
 }
 
 .nav-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   padding: 12px 24px;
   border: 1px solid #3985ff;
   border-radius: 8px;
@@ -86,9 +73,9 @@ a {
   box-shadow: 0 0 25px rgba(57,133,255,0.3);
 }
 
-/* =================================
+/* ==============================
    HERO CONTENT
-================================= */
+================================ */
 
 .hero-content {
   min-height: calc(100vh - 95px);
@@ -101,12 +88,11 @@ a {
 .hero-text {
   max-width: 680px;
   z-index: 2;
-  animation: fadeUp 0.9s ease both;
 }
 
-/* =================================
+/* ==============================
    AVAILABILITY
-================================= */
+================================ */
 
 .availability {
   display: inline-flex;
@@ -127,12 +113,11 @@ a {
   border-radius: 50%;
   background: #36d399;
   box-shadow: 0 0 10px #36d399;
-  animation: pulse 2s infinite;
 }
 
-/* =================================
+/* ==============================
    TEXTS
-================================= */
+================================ */
 
 .greeting {
   color: #3985ff;
@@ -173,9 +158,9 @@ a {
   margin-bottom: 35px;
 }
 
-/* =================================
+/* ==============================
    BUTTONS
-================================= */
+================================ */
 
 .hero-buttons {
   display: flex;
@@ -218,9 +203,9 @@ a {
   transform: translateY(-3px);
 }
 
-/* =================================
+/* ==============================
    SOCIAL LINKS
-================================= */
+================================ */
 
 .social-links {
   display: flex;
@@ -229,8 +214,8 @@ a {
 }
 
 .social-links a {
-  width: 43px;
-  height: 43px;
+  width: 47px;
+  height: 47px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -244,20 +229,19 @@ a {
   color: #3985ff;
   border-color: #3985ff;
   transform: translateY(-4px);
-  box-shadow: 0 5px 20px rgba(57,133,255,0.15);
 }
 
-/* =================================
+/* ==============================
    PROFILE PHOTO
-================================= */
+================================ */
 
 .hero-image {
   position: relative;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   min-width: 0;
-  animation: fadeIn 1.2s ease both;
 }
 
 .image-glow {
@@ -268,7 +252,6 @@ a {
   filter: blur(130px);
   opacity: 0.23;
   border-radius: 50%;
-  animation: glowMove 5s ease-in-out infinite alternate;
 }
 
 .photo-container {
@@ -280,7 +263,6 @@ a {
   border: 1px solid rgba(57,133,255,0.45);
   box-shadow: 0 0 60px rgba(25,100,220,0.15);
   background: #101827;
-  z-index: 1;
 }
 
 .profile-photo {
@@ -296,112 +278,159 @@ a {
   transform: scale(1.04);
 }
 
-/* =================================
-   FLOATING CARD
-================================= */
+/* ==============================
+   DEVELOPER BADGE
+================================ */
 
-.floating-card {
-  position: absolute;
-  z-index: 3;
-  right: -45px;
-  bottom: 65px;
+.developer-badge {
+  position: relative;
+  z-index: 2;
+
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 16px 20px;
-  border: 1px solid rgba(57,133,255,0.25);
+  gap: 13px;
+
+  width: fit-content;
+  padding: 13px 18px;
+
+  margin-top: 22px;
+  margin-left: 100px;
+
+  background: rgba(15, 25, 43, 0.85);
+  border: 1px solid rgba(57, 133, 255, 0.25);
   border-radius: 14px;
-  background: rgba(13, 22, 39, 0.85);
+
   backdrop-filter: blur(15px);
-  box-shadow: 0 10px 35px rgba(0,0,0,0.3);
-  animation: float 4s ease-in-out infinite;
+
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+
+  transition: all 0.3s ease;
 }
 
-.floating-card-icon {
-  width: 38px;
-  height: 38px;
+.developer-badge:hover {
+  transform: translateY(-5px);
+  border-color: #3985ff;
+
+  box-shadow: 0 12px 35px rgba(57, 133, 255, 0.15);
+}
+
+.developer-icon {
+  width: 42px;
+  height: 42px;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(57,133,255,0.15);
+
   color: #3985ff;
+  background: rgba(57, 133, 255, 0.12);
   border-radius: 10px;
-  font-size: 20px;
 }
 
-.floating-card strong {
-  display: block;
-  color: white;
-  font-size: 13px;
+.developer-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
 }
 
-.floating-card span {
-  display: block;
+.developer-info strong {
+  color: #f1f5ff;
+  font-size: 14px;
+}
+
+.developer-info span {
   color: #8994a8;
   font-size: 11px;
-  margin-top: 4px;
 }
 
-/* =================================
-   ANIMATIONS
-================================= */
+.developer-status {
+  width: 8px;
+  height: 8px;
+  margin-left: 8px;
+  flex-shrink: 0;
 
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  border-radius: 50%;
+  background: #36d399;
+  box-shadow: 0 0 10px #36d399;
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateX(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+/* ==============================
+   CV DROPDOWN
+================================ */
+
+.cv-dropdown {
+  position: relative;
+  display: inline-block;
 }
 
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-12px);
-  }
+.cv-trigger {
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
 }
 
-@keyframes pulse {
-  0%, 100% {
-    box-shadow: 0 0 5px #36d399;
-  }
-  50% {
-    box-shadow: 0 0 15px #36d399;
-  }
+.cv-options {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 0;
+  width: 260px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  padding: 8px;
+
+  background: #101827;
+  border: 1px solid rgba(57,133,255,0.3);
+  border-radius: 12px;
+
+  box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+
+  transition: all 0.25s ease;
+  z-index: 20;
 }
 
-@keyframes glowMove {
-  from {
-    opacity: 0.15;
-    transform: scale(0.9);
-  }
-  to {
-    opacity: 0.3;
-    transform: scale(1.1);
-  }
+.cv-dropdown:hover .cv-options,
+.cv-dropdown:focus-within .cv-options {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
 }
 
-/* =================================
+.cv-options a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 13px 12px;
+  border-radius: 8px;
+
+  color: #cbd5e1;
+  font-size: 12px;
+
+  transition: 0.2s;
+}
+
+.cv-options a span {
+  flex: 1;
+}
+
+.cv-options a:hover {
+  background: rgba(57,133,255,0.12);
+  color: #3985ff;
+}
+
+/* ==============================
    RESPONSIVE DESIGN
-================================= */
+================================ */
 
 @media (max-width: 1000px) {
+
   .hero {
     padding: 0 5%;
   }
@@ -419,12 +448,13 @@ a {
     gap: 20px;
   }
 
-  .floating-card {
-    right: -15px;
+  .developer-badge {
+    margin-left: 65px;
   }
 }
 
 @media (max-width: 750px) {
+
   .navbar {
     height: auto;
     min-height: 85px;
@@ -474,13 +504,24 @@ a {
     height: 390px;
   }
 
-  .floating-card {
-    right: 0;
-    bottom: 35px;
+  .developer-badge {
+    margin-left: 0;
+    margin-top: 20px;
+  }
+
+  .cv-options {
+    left: 50%;
+    transform: translate(-50%, 8px);
+  }
+
+  .cv-dropdown:hover .cv-options,
+  .cv-dropdown:focus-within .cv-options {
+    transform: translate(-50%, 0);
   }
 }
 
 @media (max-width: 400px) {
+
   .hero {
     padding: 0 5%;
   }
@@ -496,25 +537,5 @@ a {
   .primary-button,
   .secondary-button {
     width: 100%;
-  }
-
-  .floating-card {
-    right: -5px;
-    padding: 12px;
-  }
-}
-
-/* =================================
-   ACCESSIBILITY
-================================= */
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
   }
 }

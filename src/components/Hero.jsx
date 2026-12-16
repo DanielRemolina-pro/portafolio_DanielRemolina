@@ -2,9 +2,10 @@
 import {
   Code2,
   Mail,
+  ArrowUpRight,
   ArrowDown,
   Download,
-  ArrowUpRight,
+  ChartNoAxesCombined,
 } from "lucide-react";
 
 import {
@@ -16,8 +17,9 @@ function Hero() {
   return (
     <section className="hero" id="home">
 
-      {/* Navegación */}
+      {/* NAVBAR */}
       <nav className="navbar">
+
         <a href="#home" className="logo">
           DR<span>.</span>
         </a>
@@ -32,11 +34,13 @@ function Hero() {
         <a href="#contact" className="nav-button">
           Hablemos <ArrowUpRight size={16} />
         </a>
+
       </nav>
 
-      {/* Presentación principal */}
+      {/* HERO CONTENT */}
       <div className="hero-content">
 
+        {/* TEXT */}
         <div className="hero-text">
 
           <span className="availability">
@@ -64,7 +68,7 @@ function Hero() {
             que generen valor.
           </p>
 
-          {/* Botones */}
+          {/* BUTTONS */}
           <div className="hero-buttons">
 
             <a href="#projects" className="primary-button">
@@ -72,18 +76,53 @@ function Hero() {
               <ArrowDown size={18} />
             </a>
 
-            <a
-              href="/cv/Daniel-Remolina-CV.pdf"
-              className="secondary-button"
-              download
-            >
-              Descargar CV
-              <Download size={18} />
-            </a>
+            {/* CV DROPDOWN */}
+            <div className="cv-dropdown">
+
+              <button
+                type="button"
+                className="secondary-button cv-trigger"
+                aria-label="Seleccionar hoja de vida"
+              >
+                Descargar CV
+                <Download size={18} />
+              </button>
+
+              <div className="cv-options">
+
+                <a
+                  href="/cv/CV_Daniel_Remolina.pdf"
+                  download="CV-Daniel-Remolina-Desarrollador.pdf"
+                >
+                  <Code2 size={18} />
+
+                  <span>
+                    Desarrollador de Software
+                  </span>
+
+                  <Download size={16} />
+                </a>
+
+                <a
+                  href="/cv/CV%20Daniel%20Remolina%20%E2%80%93%20Data%20Analyst.pdf"
+                  download="CV-Daniel-Remolina-Data-Analyst.pdf"
+                >
+                  <ChartNoAxesCombined size={18} />
+
+                  <span>
+                    Data Analyst
+                  </span>
+
+                  <Download size={16} />
+                </a>
+
+              </div>
+
+            </div>
 
           </div>
 
-          {/* Redes sociales */}
+          {/* SOCIAL LINKS */}
           <div className="social-links">
 
             <a
@@ -92,7 +131,7 @@ function Hero() {
               rel="noreferrer"
               aria-label="GitHub"
             >
-              <FaGithub />
+              <FaGithub size={19} />
             </a>
 
             <a
@@ -101,49 +140,53 @@ function Hero() {
               rel="noreferrer"
               aria-label="LinkedIn"
             >
-              <FaLinkedin />
+              <FaLinkedin size={19} />
             </a>
 
             <a
               href="mailto:danielremo3214@gmail.com"
-              aria-label="Enviar correo"
+              aria-label="Correo electrónico"
             >
-              <Mail />
+              <Mail size={20} />
             </a>
 
           </div>
 
         </div>
 
-        {/* Fotografía */}
+        {/* PROFILE IMAGE */}
         <div className="hero-image">
 
           <div className="image-glow"></div>
 
           <div className="photo-container">
+
             <img
               src="/images/profile.webp"
               alt="Daniel Remolina - Software Developer"
               className="profile-photo"
             />
+
           </div>
 
-          <div className="floating-card">
-            <Code2 size={20} />
-            <div>
+          {/* DEVELOPER BADGE */}
+          <div className="developer-badge">
+
+            <div className="developer-icon">
+              <Code2 size={21} />
+            </div>
+
+            <div className="developer-info">
               <strong>Developer</strong>
               <span>Building digital solutions</span>
             </div>
+
+            <span className="developer-status"></span>
+
           </div>
 
         </div>
 
-      </div>
-
-      {/* Indicador inferior */}
-      <div className="scroll-indicator">
-        <span></span>
-        Desliza para conocer más
       </div>
 
     </section>
