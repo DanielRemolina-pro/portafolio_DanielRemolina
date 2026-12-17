@@ -7,8 +7,6 @@ import {
   Globe,
   GraduationCap,
   Mail,
-  Github,
-  Linkedin,
   ExternalLink,
   ArrowUpRight,
   FileCode2,
@@ -19,6 +17,11 @@ import {
   MapPin,
   Award,
 } from "lucide-react";
+
+import {
+  FaGithub,
+  FaLinkedin,
+} from "react-icons/fa";
 
 function PortfolioSections() {
   const skills = [
@@ -218,7 +221,7 @@ function PortfolioSections() {
                     target="_blank"
                     rel="noreferrer"
                   >
-                    <Github size={17} /> GitHub
+                    <FaGithub size={17} /> GitHub
                   </a>
 
                   <a href={project.demo}>
@@ -252,10 +255,12 @@ function PortfolioSections() {
               <span className="education-date">FORMACIÓN ACADÉMICA</span>
               <h3>Ingeniería de Sistemas</h3>
               <h4>Universidad de Ibagué</h4>
+
               <p>
                 Formación en programación, desarrollo de software,
                 bases de datos, matemáticas y tecnologías de la información.
               </p>
+
               <span className="education-status">
                 <span></span> En curso
               </span>
@@ -280,6 +285,7 @@ function PortfolioSections() {
           <div className="section-heading">
             <span className="section-label">HABLEMOS</span>
             <h2>Construyamos algo <span>juntos.</span></h2>
+
             <p>
               Estoy interesado en conocer nuevas oportunidades,
               colaborar en proyectos y seguir creciendo profesionalmente.
@@ -288,6 +294,7 @@ function PortfolioSections() {
 
           <div className="contact-card">
             <h3>¿Tienes una oportunidad para mí?</h3>
+
             <p>
               Si buscas un desarrollador junior, un perfil de análisis
               de datos o simplemente quieres conversar sobre tecnología,
@@ -322,7 +329,7 @@ function PortfolioSections() {
                 rel="noreferrer"
                 aria-label="GitHub"
               >
-                <Github />
+                <FaGithub />
               </a>
 
               <a
@@ -331,7 +338,7 @@ function PortfolioSections() {
                 rel="noreferrer"
                 aria-label="LinkedIn"
               >
-                <Linkedin />
+                <FaLinkedin />
               </a>
             </div>
           </div>
