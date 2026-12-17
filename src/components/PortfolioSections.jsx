@@ -60,7 +60,7 @@ function PortfolioSections() {
       title: "Tamales y Lechona",
       category: "Backend / API REST",
       description:
-        "Sistema de gestión para una distribuidora de tamales y lechona: API REST con autenticación JWT para productos, pedidos, proveedores, usuarios y movimientos, documentada con OpenAPI y lista para desplegar con Docker.",
+  "Proyecto en equipo: sistema de gestión para una distribuidora de tamales y lechona. API REST con autenticación JWT para productos, pedidos, proveedores, usuarios y movimientos, documentada con OpenAPI y lista para desplegar con Docker.",
       technologies: ["Java", "Spring Boot", "MongoDB", "JWT", "Docker"],
       github: "https://github.com/Azardep00/Distribuidoras---Tamales-y-Lechona",
       icon: <Server />

@@ -1,4 +1,3 @@
-
 /* =========================================
    1. VARIABLES Y CONFIGURACIÓN GENERAL
 ========================================= */
@@ -381,7 +380,7 @@ a {
 
 .cv-options {
   position: absolute;
-  bottom: calc(100% + 12px);
+  top: calc(100% + 12px);
   left: 0;
   width: 260px;
   display: flex;
@@ -394,16 +393,34 @@ a {
   box-shadow: 0 15px 40px rgba(0,0,0,0.4);
   opacity: 0;
   visibility: hidden;
-  transform: translateY(8px);
+  transform: translateY(-8px);
   transition: all 0.25s ease;
   z-index: 20;
 }
 
-.cv-dropdown:hover .cv-options,
-.cv-dropdown:focus-within .cv-options {
+/* Puente invisible para que el menú no se cierre al mover el mouse */
+.cv-options::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 0;
+  right: 0;
+  height: 14px;
+}
+
+.cv-dropdown.open .cv-options {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
+}
+
+/* Hover solo en dispositivos con mouse */
+@media (hover: hover) {
+  .cv-dropdown:hover .cv-options {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
 }
 
 .cv-options a {
@@ -1090,12 +1107,17 @@ a {
 
   .cv-options {
     left: 50%;
-    transform: translate(-50%, 8px);
+    transform: translate(-50%, -8px);
   }
 
-  .cv-dropdown:hover .cv-options,
-  .cv-dropdown:focus-within .cv-options {
+  .cv-dropdown.open .cv-options {
     transform: translate(-50%, 0);
+  }
+
+  @media (hover: hover) {
+    .cv-dropdown:hover .cv-options {
+      transform: translate(-50%, 0);
+    }
   }
 }
 

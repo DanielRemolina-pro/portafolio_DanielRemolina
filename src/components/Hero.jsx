@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 
 import {
   Code2,
@@ -14,6 +15,32 @@ import {
 } from "react-icons/fa";
 
 function Hero() {
+  const [cvOpen, setCvOpen] = useState(false);
+  const cvRef = useRef(null);
+
+  // Cierra el selector de CV al hacer clic fuera o presionar Escape
+  useEffect(() => {
+    if (!cvOpen) return;
+
+    const handleClickOutside = (event) => {
+      if (cvRef.current && !cvRef.current.contains(event.target)) {
+        setCvOpen(false);
+      }
+    };
+
+    const handleEscape = (event) => {
+      if (event.key === "Escape") setCvOpen(false);
+    };
+
+    document.addEventListener("pointerdown", handleClickOutside);
+    document.addEventListener("keydown", handleEscape);
+
+    return () => {
+      document.removeEventListener("pointerdown", handleClickOutside);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, [cvOpen]);
+
   return (
     <section className="hero" id="home">
 
@@ -80,22 +107,29 @@ function Hero() {
             </a>
 
             {/* CV DROPDOWN */}
-            <div className="cv-dropdown">
+            <div
+              className={`cv-dropdown ${cvOpen ? "open" : ""}`}
+              ref={cvRef}
+            >
 
               <button
                 type="button"
                 className="secondary-button cv-trigger"
                 aria-label="Seleccionar hoja de vida"
+                aria-expanded={cvOpen}
+                aria-controls="cv-options"
+                onClick={() => setCvOpen((open) => !open)}
               >
                 Descargar CV
                 <Download size={18} />
               </button>
 
-              <div className="cv-options">
+              <div className="cv-options" id="cv-options">
 
                 <a
                   href="/cv/CV_Daniel_Remolina.pdf"
                   download="CV-Daniel-Remolina-Desarrollador.pdf"
+                  onClick={() => setCvOpen(false)}
                 >
                   <Code2 size={18} />
 
@@ -109,6 +143,7 @@ function Hero() {
                 <a
                   href="/cv/CV%20Daniel%20Remolina%20%E2%80%93%20Data%20Analyst.pdf"
                   download="CV-Daniel-Remolina-Data-Analyst.pdf"
+                  onClick={() => setCvOpen(false)}
                 >
                   <ChartNoAxesCombined size={18} />
 
