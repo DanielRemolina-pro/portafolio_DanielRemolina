@@ -1,4 +1,3 @@
-
 import {
   UserRound,
   Code2,
@@ -7,13 +6,11 @@ import {
   Globe,
   GraduationCap,
   Mail,
-  ExternalLink,
   ArrowUpRight,
   FileCode2,
   BriefcaseBusiness,
   BrainCircuit,
   Server,
-  Phone,
   MapPin,
   Award,
 } from "lucide-react";
@@ -53,32 +50,29 @@ function PortfolioSections() {
       title: "Inmobiliaria Remolina",
       category: "Desarrollo web",
       description:
-        "Plataforma web orientada a la presentación y comercialización de propiedades inmobiliarias, con una interfaz moderna y adaptable.",
-      technologies: ["React", "JavaScript", "CSS", "Python"],
-      github: "https://github.com/DanielRemolina-pro",
-      demo: "#contact",
+        "Plataforma web para consultar y administrar propiedades inmobiliarias: API REST con autenticación de usuarios, favoritos, filtros por tipo, ciudad y precio, y gestión del catálogo para administradores. Desarrollada con metodología Scrum.",
+      technologies: ["Python", "Django REST", "JavaScript", "PostgreSQL"],
+      github: "https://github.com/DanielRemolina-pro/Inmobiliaria-Remolina",
       icon: <Globe />
     },
     {
       number: "02",
-      title: "Análisis de datos",
-      category: "Data Analytics",
+      title: "Tamales y Lechona",
+      category: "Backend / API REST",
       description:
-        "Proyecto de análisis de datos enfocado en limpieza, exploración, modelado predictivo y visualización de información.",
-      technologies: ["Python", "Pandas", "SQL", "Machine Learning"],
-      github: "https://github.com/DanielRemolina-pro",
-      demo: "#contact",
-      icon: <BarChart3 />
+        "Sistema de gestión para una distribuidora de tamales y lechona: API REST con autenticación JWT para productos, pedidos, proveedores, usuarios y movimientos, documentada con OpenAPI y lista para desplegar con Docker.",
+      technologies: ["Java", "Spring Boot", "MongoDB", "JWT", "Docker"],
+      github: "https://github.com/Azardep00/Distribuidoras---Tamales-y-Lechona",
+      icon: <Server />
     },
     {
       number: "03",
-      title: "Desarrollo de software",
-      category: "Software Development",
+      title: "Portafolio profesional",
+      category: "Frontend",
       description:
-        "Espacio para presentar tus aplicaciones, proyectos académicos y soluciones desarrolladas durante tu formación.",
-      technologies: ["Java", "Python", "Git", "SQL"],
-      github: "https://github.com/DanielRemolina-pro",
-      demo: "#contact",
+        "Este mismo sitio: diseño oscuro y responsive, secciones de perfil, habilidades y proyectos, y selector de descarga para mis dos hojas de vida (Software Developer y Data Analyst).",
+      technologies: ["React", "Vite", "JavaScript", "CSS"],
+      github: "https://github.com/DanielRemolina-pro/portafolio_DanielRemolina",
       icon: <FileCode2 />
     }
   ];
@@ -224,9 +218,15 @@ function PortfolioSections() {
                     <FaGithub size={17} /> GitHub
                   </a>
 
-                  <a href={project.demo}>
-                    Ver más <ArrowUpRight size={17} />
-                  </a>
+                  {project.demo && (
+                    <a
+                      href={project.demo}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Ver demo <ArrowUpRight size={17} />
+                    </a>
+                  )}
                 </div>
 
               </article>
@@ -333,7 +333,7 @@ function PortfolioSections() {
               </a>
 
               <a
-                href="https://www.linkedin.com/"
+                href="https://www.linkedin.com/in/daniel-david-remolina-pinzon-0443a63ab"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn"
