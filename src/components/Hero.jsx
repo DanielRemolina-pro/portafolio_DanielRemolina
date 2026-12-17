@@ -138,7 +138,7 @@ function Hero() {
             </a>
 
             <a
-              href="https://www.linkedin.com/"
+              href="https://www.linkedin.com/in/daniel-david-remolina-pinzon-0443a63ab"
               target="_blank"
               rel="noreferrer"
               aria-label="LinkedIn"
