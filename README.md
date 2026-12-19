@@ -1,16 +1,52 @@
-# React + Vite
+# Portafolio profesional · Daniel Remolina
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Portafolio web de **Daniel Remolina**, estudiante de Ingeniería de Sistemas de la Universidad de Ibagué (Colombia), con dos perfiles profesionales: **Software Developer** y **Data Analyst**.
 
-Currently, two official plugins are available:
+## Secciones
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Hero:** presentación, foto, enlaces sociales y descarga de hoja de vida (Software Developer o Data Analyst).
+- **Sobre mí**, **Habilidades**, **Proyectos**, **Educación** y **Contacto**.
+- Diseño oscuro con acentos azules, responsive (computador, tablet y celular), menú móvil y animaciones de entrada que respetan la preferencia de "reducir movimiento".
 
-## React Compiler
+## Tecnologías
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+React 19 · Vite · JavaScript · CSS · Lucide React · React Icons
 
-## Expanding the ESLint configuration
+## Ejecutar en local
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm install
+npm run dev
+```
+
+Otros comandos:
+
+```bash
+npm run lint      # revisa el código con ESLint
+npm run build     # genera la versión de producción en /dist
+npm run preview   # sirve la versión de producción en local
+```
+
+## Estructura
+
+```
+public/
+  cv/                  # hojas de vida en PDF
+  images/profile.webp  # foto de perfil
+src/
+  components/
+    Hero.jsx               # navbar, presentación y selector de CV
+    PortfolioSections.jsx  # sobre mí, habilidades, proyectos, educación, contacto
+  hooks/
+    useScrollReveal.js     # animación de aparición al hacer scroll
+  App.jsx
+  App.css
+  index.css
+  main.jsx
+```
+
+## Contacto
+
+- Correo: danielremo3214@gmail.com
+- LinkedIn: https://www.linkedin.com/in/daniel-david-remolina-pinzon-0443a63ab
+- GitHub: https://github.com/DanielRemolina-pro
