@@ -7,6 +7,8 @@ import {
   ArrowDown,
   Download,
   ChartNoAxesCombined,
+  Menu,
+  X,
 } from "lucide-react";
 
 import {
@@ -16,6 +18,7 @@ import {
 
 function Hero() {
   const [cvOpen, setCvOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const cvRef = useRef(null);
 
   // Cierra el selector de CV al hacer clic fuera o presionar Escape
@@ -41,6 +44,8 @@ function Hero() {
     };
   }, [cvOpen]);
 
+  const closeMenu = () => setMenuOpen(false);
+
   return (
     <section className="hero" id="home">
 
@@ -51,19 +56,28 @@ function Hero() {
           DR<span>.</span>
         </a>
 
-        
-<div className="nav-links">
-  <a href="#about">Sobre mí</a>
-  <a href="#skills">Habilidades</a>
-  <a href="#projects">Proyectos</a>
-  <a href="#education">Educación</a>
-  <a href="#contact">Contacto</a>
-</div>
-
+        <div className={`nav-links ${menuOpen ? "open" : ""}`} id="nav-links">
+          <a href="#about" onClick={closeMenu}>Sobre mí</a>
+          <a href="#skills" onClick={closeMenu}>Habilidades</a>
+          <a href="#projects" onClick={closeMenu}>Proyectos</a>
+          <a href="#education" onClick={closeMenu}>Educación</a>
+          <a href="#contact" onClick={closeMenu}>Contacto</a>
+        </div>
 
         <a href="#contact" className="nav-button">
           Hablemos <ArrowUpRight size={16} />
         </a>
+
+        <button
+          type="button"
+          className="menu-toggle"
+          aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
+          aria-expanded={menuOpen}
+          aria-controls="nav-links"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? <X size={22} /> : <Menu size={22} />}
+        </button>
 
       </nav>
 
